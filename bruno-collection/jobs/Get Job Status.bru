@@ -1,0 +1,11 @@
+meta {
+  name: Get Job Status
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/jobs/{{jobId}}
+  body: none
+  auth: none
+}

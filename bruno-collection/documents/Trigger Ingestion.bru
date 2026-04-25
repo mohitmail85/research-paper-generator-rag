@@ -1,0 +1,23 @@
+meta {
+  name: Trigger Ingestion
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/projects/{{projectId}}/ingest
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "document_ids": null
+  }
+}
+
+script:post-response {
+  if (res.status === 202) {
+    bru.setEnvVar("jobId", res.body.id);
+  }
+}

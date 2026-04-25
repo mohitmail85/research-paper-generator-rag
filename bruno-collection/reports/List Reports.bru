@@ -1,0 +1,17 @@
+meta {
+  name: List Reports
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/projects/{{projectId}}/reports
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.status === 200 && res.body.length > 0) {
+    bru.setEnvVar("reportId", res.body[0].id);
+  }
+}

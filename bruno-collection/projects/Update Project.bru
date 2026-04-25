@@ -1,0 +1,19 @@
+meta {
+  name: Update Project
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/projects/{{projectId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Updated Project Name",
+    "description": "Updated description",
+    "topic": "Updated research topic"
+  }
+}

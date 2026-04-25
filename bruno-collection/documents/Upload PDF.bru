@@ -1,0 +1,21 @@
+meta {
+  name: Upload PDF
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/projects/{{projectId}}/upload
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  file: @file(D:\Users\mohitg\Downloads\EJ1172284.pdf)
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("documentId", res.body.id);
+  }
+}

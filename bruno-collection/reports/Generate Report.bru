@@ -1,0 +1,24 @@
+meta {
+  name: Generate Report
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/projects/{{projectId}}/generate-report
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "topic": "Impact of transformer architectures on modern NLP",
+    "title": "Transformers in NLP: A Comprehensive Review"
+  }
+}
+
+script:post-response {
+  if (res.status === 202) {
+    bru.setEnvVar("jobId", res.body.id);
+  }
+}

@@ -1,0 +1,11 @@
+meta {
+  name: List Project Jobs
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/projects/{{projectId}}/jobs
+  body: none
+  auth: none
+}

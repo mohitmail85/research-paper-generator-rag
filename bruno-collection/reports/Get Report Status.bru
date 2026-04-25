@@ -1,0 +1,11 @@
+meta {
+  name: Get Report Status
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/reports/{{reportId}}
+  body: none
+  auth: none
+}
