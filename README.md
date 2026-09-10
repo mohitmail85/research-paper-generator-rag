@@ -312,8 +312,8 @@ ResearchPaperGenerator-RAGSystem/
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/mohitmail85/research-paper-generator-rag.git
-cd research-paper-generator-rag
+git clone https://github.com/mohitmail85/rag-ai-research-papers.git
+cd rag-ai-research-papers
 python -m venv .venv
 
 # Linux/macOS
